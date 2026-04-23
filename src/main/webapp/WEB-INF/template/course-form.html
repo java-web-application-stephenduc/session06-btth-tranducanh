@@ -1,0 +1,90 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/main-layout}"
+>
+  <head>
+    <title>Cap nhat khoa hoc</title>
+    <style>
+      .edit-form {
+        max-width: 540px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .edit-form label {
+        font-weight: 700;
+        margin-bottom: 4px;
+        display: block;
+      }
+
+      .edit-form input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cfd6e6;
+        border-radius: 10px;
+      }
+
+      .edit-form .btn-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .edit-form button,
+      .edit-form a {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-decoration: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .edit-form button {
+        background: #0e8b78;
+        color: #fff;
+      }
+
+      .edit-form a {
+        background: #f0f3fa;
+        color: #1f2633;
+      }
+    </style>
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <h2 style="margin-bottom: 12px">Cap nhat khoa hoc</h2>
+
+      <form
+        class="edit-form"
+        th:action="@{/course/edit}"
+        method="post"
+        th:object="${course}"
+      >
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+          <label>Ten khoa hoc</label>
+          <input type="text" th:field="*{name}" readonly />
+        </div>
+
+        <div>
+          <label>Hoc phi</label>
+          <input type="number" min="0" th:field="*{tuitionFee}" />
+        </div>
+
+        <div>
+          <label>Ngay khai giang</label>
+          <input type="date" th:field="*{startDate}" />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit">Luu thay doi</button>
+          <a th:href="@{/course/list}">Quay lai</a>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

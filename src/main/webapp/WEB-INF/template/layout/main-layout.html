@@ -1,0 +1,137 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title layout:title-pattern="$CONTENT_TITLE | EDU-PATH">EDU-PATH</title>
+    <style>
+      :root {
+        --bg: #f4f6ff;
+        --surface: #ffffff;
+        --ink: #1f2633;
+        --accent: #0e8b78;
+        --accent-dark: #0b6c5d;
+        --muted: #6d7585;
+        --danger: #bf1e2e;
+        --ok: #0a7a2f;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(140deg, #f3f8ff 0%, #e9fff8 100%);
+        min-height: 100vh;
+      }
+
+      .site-shell {
+        max-width: 1080px;
+        margin: 24px auto;
+        padding: 0 16px 24px;
+      }
+
+      .site-header {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 26px rgba(11, 45, 77, 0.08);
+        margin-bottom: 14px;
+      }
+
+      .site-header h1 {
+        font-size: 28px;
+      }
+
+      .site-header p {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .navbar {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        box-shadow: 0 8px 22px rgba(11, 45, 77, 0.08);
+      }
+
+      .nav-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: #ffffff;
+        background: var(--accent);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: background 0.2s ease;
+      }
+
+      .nav-btn:hover {
+        background: var(--accent-dark);
+      }
+
+      .content-wrap {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 24px rgba(11, 45, 77, 0.08);
+      }
+
+      .msg {
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .msg.error {
+        background: #ffe5e8;
+        color: var(--danger);
+      }
+
+      .msg.success {
+        background: #e4f9ec;
+        color: var(--ok);
+      }
+
+      @media (max-width: 640px) {
+        .site-header h1 {
+          font-size: 22px;
+        }
+
+        .content-wrap {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <h1>EDU-PATH English Center</h1>
+        <p>Hoc dung lo trinh, tien bo tung tuan.</p>
+      </header>
+
+      <nav class="navbar">
+        <a class="nav-btn" th:href="@{/course/list}">Danh sach khoa hoc</a>
+        <a class="nav-btn" th:href="@{/course/consult}">Dang ky tu van</a>
+      </nav>
+
+      <section class="content-wrap" layout:fragment="content">
+        Noi dung dang duoc cap nhat...
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/main-layout}"
+>
+  <head>
+    <title>Chi tiet khoa hoc</title>
+    <style>
+      .detail-card {
+        border: 1px solid #e8edf7;
+        border-radius: 14px;
+        padding: 16px;
+        background: #fcfdff;
+      }
+
+      .detail-item {
+        margin-top: 10px;
+      }
+
+      .detail-item strong {
+        display: inline-block;
+        min-width: 140px;
+      }
+
+      .badge-full {
+        display: inline-block;
+        margin-top: 12px;
+        background: #bf1e2e;
+        color: #fff;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <h2 th:text="${course.name}"></h2>
+
+      <div class="detail-card">
+        <div class="detail-item">
+          <strong>Ma khoa hoc:</strong> <span th:text="${course.code}"></span>
+        </div>
+        <div class="detail-item">
+          <strong>Lo trinh hoc:</strong>
+          <span th:text="${course.description}"></span>
+        </div>
+        <div class="detail-item">
+          <strong>Giang vien:</strong>
+          <span th:text="${course.instructor}"></span>
+        </div>
+        <div class="detail-item">
+          <strong>Thoi luong:</strong>
+          <span th:text="${course.duration}"></span>
+        </div>
+        <span class="badge-full" th:if="${course.full}">HẾT CHỖ</span>
+      </div>
+    </section>
+  </body>
+</html>

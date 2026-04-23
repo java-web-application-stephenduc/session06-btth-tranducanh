@@ -1,0 +1,73 @@
+@startuml
+' Flow 1: Tai su dung layout
+participant "Nhan vien hoc vu" as User
+participant "Thymeleaf View" as View
+participant "main-layout.html" as Layout
+
+User -> View : Mo /course/list
+View -> Layout : layout:decorate("layout/main-layout")
+Layout --> User : Header + Navbar + Content
+@enduml
+
+@startuml
+' Flow 2: Danh sach va loc khoa hoc
+participant "Hoc vien (Browser)" as User
+participant "CourseController" as Ctrl
+participant "CourseService" as Svc
+participant "CourseList (Thymeleaf)" as View
+
+User -> Ctrl : GET /course/list?level=Intermediate&maxFee=5000000
+Ctrl -> Svc : filterCourses(level, maxFee)
+Svc --> Ctrl : List<Course>
+Ctrl -> View : model.addAttribute("courses", list)
+View --> User : Hien thi danh sach hoac thong bao rong
+@enduml
+
+@startuml
+' Flow 3: Xem chi tiet lo trinh
+participant "Hoc vien (Browser)" as User
+participant "CourseController" as Ctrl
+participant "CourseService" as Svc
+participant "CourseDetail (Thymeleaf)" as View
+
+User -> Ctrl : GET /course/detail/IELTS-6.5
+Ctrl -> Svc : getByCode("IELTS-6.5")
+Svc --> Ctrl : Course
+Ctrl -> View : model.addAttribute("course", course)
+View --> User : Hien thi ten, lo trinh, giang vien, thoi luong
+View --> User : th:if(isFull) => "HET CHO"
+@enduml
+
+@startuml
+' Flow 4: Cap nhat khoa hoc (PRG)
+participant "Nhan vien hoc vu" as User
+participant "CourseController" as Ctrl
+participant "CourseService" as Svc
+participant "CourseForm (Thymeleaf)" as Form
+
+User -> Ctrl : GET /course/edit/{id}
+Ctrl -> Form : Tra ve form th:object
+User -> Ctrl : POST /course/edit (hoc phi, ngay khai giang)
+Ctrl -> Svc : updateCourse(course)
+Svc --> Ctrl : Saved
+Ctrl --> User : redirect:/course/list
+@enduml
+
+@startuml
+' Flow 5: Huy/Luu tru khoa hoc
+participant "Nhan vien hoc vu" as User
+participant "CourseController" as Ctrl
+participant "CourseService" as Svc
+participant "CourseList (Thymeleaf)" as View
+
+User -> Ctrl : POST /course/delete/{id}
+Ctrl -> Svc : archiveCourse(id)
+alt studentCount = 0
+  Svc --> Ctrl : true
+  Ctrl -> View : Flash success
+else studentCount > 0
+  Svc --> Ctrl : false
+  Ctrl -> View : Flash "Không thể hủy khóa học đã có học viên đăng ký"
+end
+View --> User : redirect:/course/list
+@enduml

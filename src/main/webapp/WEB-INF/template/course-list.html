@@ -1,0 +1,210 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/main-layout}"
+>
+  <head>
+    <title>Danh sach khoa hoc</title>
+    <style>
+      .toolbar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .toolbar .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .toolbar label {
+        font-weight: 600;
+      }
+
+      .toolbar select,
+      .toolbar input {
+        padding: 9px;
+        border-radius: 10px;
+        border: 1px solid #cfd6e6;
+      }
+
+      .toolbar button {
+        border: none;
+        border-radius: 10px;
+        background: #0e8b78;
+        color: #fff;
+        font-weight: 700;
+        padding: 10px;
+        cursor: pointer;
+      }
+
+      .course-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .course-table th,
+      .course-table td {
+        border-bottom: 1px solid #edf0f7;
+        text-align: left;
+        padding: 10px;
+      }
+
+      .tag-level {
+        display: inline-block;
+        background: #edf9f6;
+        color: #0e8b78;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .action-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .action-links a,
+      .action-links button {
+        text-decoration: none;
+        border: none;
+        background: #f0f3fa;
+        color: #1f2633;
+        border-radius: 8px;
+        padding: 7px 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .action-links button {
+        background: #ffe6e9;
+        color: #bf1e2e;
+      }
+
+      .empty-note {
+        font-weight: 700;
+        color: #bf1e2e;
+        margin-top: 8px;
+      }
+
+      @media (max-width: 900px) {
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section layout:fragment="content">
+      <h2 style="margin-bottom: 12px">Danh sach khoa hoc</h2>
+
+      <div
+        class="msg error"
+        th:if="${errorMessage}"
+        th:text="${errorMessage}"
+      ></div>
+      <div
+        class="msg success"
+        th:if="${successMessage}"
+        th:text="${successMessage}"
+      ></div>
+
+      <form th:action="@{/course/list}" method="get" class="toolbar">
+        <div class="field">
+          <label for="level">Level</label>
+          <select id="level" name="level">
+            <option value="ALL" th:selected="${selectedLevel == 'ALL'}">
+              Tat ca
+            </option>
+            <option
+              value="Beginner"
+              th:selected="${selectedLevel == 'Beginner'}"
+            >
+              Beginner
+            </option>
+            <option
+              value="Intermediate"
+              th:selected="${selectedLevel == 'Intermediate'}"
+            >
+              Intermediate
+            </option>
+            <option
+              value="Advanced"
+              th:selected="${selectedLevel == 'Advanced'}"
+            >
+              Advanced
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="maxFee">Hoc phi toi da</label>
+          <input
+            id="maxFee"
+            type="number"
+            min="0"
+            name="maxFee"
+            th:value="${maxFee}"
+          />
+        </div>
+
+        <div class="field" style="justify-content: flex-end">
+          <label>&nbsp;</label>
+          <button type="submit">Tim kiem</button>
+        </div>
+      </form>
+
+      <table class="course-table" th:if="${!#lists.isEmpty(courses)}">
+        <thead>
+          <tr>
+            <th>Ma khoa</th>
+            <th>Ten khoa hoc</th>
+            <th>Level</th>
+            <th>Hoc phi</th>
+            <th>Khai giang</th>
+            <th>Quan tri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="course : ${courses}">
+            <td th:text="${course.code}"></td>
+            <td>
+              <a
+                th:href="@{/course/detail/{code}(code=${course.code})}"
+                th:text="${course.name}"
+              ></a>
+            </td>
+            <td><span class="tag-level" th:text="${course.level}"></span></td>
+            <td
+              th:text="${#numbers.formatDecimal(course.tuitionFee, 0, 'POINT', 0, 'COMMA') + ' VNĐ'}"
+            ></td>
+            <td th:text="${course.startDate}"></td>
+            <td>
+              <div class="action-links">
+                <a th:href="@{/course/edit/{id}(id=${course.id})}">Sua</a>
+                <form
+                  th:action="@{/course/delete/{id}(id=${course.id})}"
+                  method="post"
+                >
+                  <button type="submit">Huy khoa hoc</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="empty-note" th:if="${#lists.isEmpty(courses)}">
+        Hiện chưa có lớp học phù hợp với trình độ này
+      </p>
+    </section>
+  </body>
+</html>
